@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eclectic — Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #eeece8;
+      --white:     #ffffff;
+      --text:      #111111;
+      --muted:     #666666;
+      --border:    #d4d2ce;
+      --font-body: "Google Sans Flex", sans-serif;
+      --font-disp: "Raleway", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── HEADER ───────────────────────────────────────── */
+    header {
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      user-select: none;
+    }
+
+    .desktop-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .desktop-nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity .2s;
+    }
+    .desktop-nav ul li a:hover { opacity: .5; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .header-right .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      color: var(--text);
+      padding: 0;
+      transition: opacity .2s;
+    }
+    .header-right .icon-btn:hover { opacity: .5; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .35s ease;
+    }
+    .mobile-nav.open {
+      display: block;
+      max-height: 400px;
+    }
+    .mobile-nav ul {
+      list-style: none;
+      padding: 16px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mobile-nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding: 44px 40px 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-intro h1 {
+      font-family: var(--font-disp);
+      font-weight: 600;
+      font-size: clamp(26px, 3.5vw, 46px);
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+    .hero-intro p {
+      max-width: 480px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0 40px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 24px 24px 24px 0;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:not(:first-child) { padding-left: 24px; }
+    .stat-number {
+      font-family: var(--font-disp);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-number small {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+
+    /* Hero image */
+    .hero-img {
+      height: 520px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+
+    /* ── PRODUCTS SECTION ─────────────────────────────── */
+    .products-section {
+      padding: 0 40px 60px;
+    }
+
+    /* Search */
+    .search-input {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 16px;
+      margin: 32px 0 24px;
+      transition: border-color .2s;
+    }
+    .search-input:focus-within { border-color: #888; }
+    .search-input input {
+      flex: 1;
+      padding: 13px 10px;
+      font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text);
+    }
+    .search-input input::placeholder { color: #aaa; }
+    .search-input i { color: #aaa; font-size: 15px; }
+
+    /* Filters bar */
+    .products-menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 32px;
+      gap: 16px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-select-wrap {
+      position: relative;
+    }
+    .filter-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #666;
+      pointer-events: none;
+    }
+    .filters select {
+      appearance: none;
+      -webkit-appearance: none;
+      font-size: 13px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 8px 30px 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color .2s;
+    }
+    .filters select:hover  { border-color: #999; }
+    .filters select:focus  { outline: none; border-color: var(--text); }
+
+    .sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    #item-count { font-weight: 600; color: var(--text); }
+    .sort select {
+      font-size: 13px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .sort select:focus { outline: none; }
+
+    /* Product grid */
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .product-card { cursor: pointer; }
+    .product-card-img {
+      width: 100%;
+      aspect-ratio: 9/10;
+      overflow: hidden;
+      background: #e4e1dc;
+      margin-bottom: 10px;
+    }
+    .product-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.05); }
+    .product-card .product-name {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+    .product-card .product-price {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .product-card .product-price .member { color: var(--text); }
+
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 72px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      padding: 40px 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pagination a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      border-radius: 4px;
+      transition: background .2s, color .2s;
+      padding: 0 4px;
+    }
+    .pagination a:hover:not(.active) { background: rgba(0,0,0,.06); color: var(--text); }
+    .pagination a.active {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--text);
+      border-radius: 0;
+    }
+    .pagination a.arrow { font-size: 18px; }
+    .pagination a.disabled { opacity: .25; pointer-events: none; }
+
+    /* ── ABOUT ─────────────────────────────────────────── */
+    .about-section {
+      padding: 72px 40px;
+      text-align: center;
+    }
+    .about-info { margin-bottom: 52px; }
+    .about-info h2 {
+      font-family: var(--font-disp);
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .about-info p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: left;
+    }
+    .about-card { display: flex; flex-direction: column; gap: 10px; }
+    .about-card i { font-size: 20px; color: var(--text); }
+    .about-card h3 { font-size: 14px; font-weight: 700; }
+    .about-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+    /* ── SHOP THE LOOK ─────────────────────────────────── */
+    .shop-the-look {
+      margin: 0 40px 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .shop-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=2204%2cheight=1102%2ctrim=1043%3b0%3b0%3b336/images/original/288714-soho-home-outdoorss26-0561.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .shop-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.48);
+    }
+    .shop-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      padding: 64px 40px;
+      max-width: 520px;
+    }
+    .shop-content h2 {
+      font-family: var(--font-disp);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .shop-content p {
+      font-size: 14px;
+      line-height: 1.75;
+      opacity: .82;
+      margin-bottom: 28px;
+    }
+    .btn-explore {
+      display: inline-block;
+      padding: 11px 36px;
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: .04em;
+      transition: background .2s, transform .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-explore:hover { background: #eeece8; transform: translateY(-2px); }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 52px 40px 0;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      max-width: 340px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-right { max-width: 380px; text-align: right; }
+    .footer-tagline {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 20px;
+    }
+    .footer-tagline strong {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #fff;
+    }
+    .footer-social {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .footer-social a {
+      color: rgba(255,255,255,.55);
+      font-size: 17px;
+      transition: color .2s;
+    }
+    .footer-social a:hover { color: #fff; }
+    .footer-brand { padding: 28px 0 8px; }
+    .footer-brand-name {
+      font-family: var(--font-disp);
+      font-size: clamp(52px, 11vw, 130px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+      color: #fff;
+      line-height: 1;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 16px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+    }
+    .footer-bottom a {
+      color: rgba(255,255,255,.4);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,.9); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .product-list { grid-template-columns: repeat(3, 1fr); }
+      .about-cards  { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 0 24px;
+      }
+      .stat-item:nth-child(3) { border-right: none; }
+      .stat-item:nth-child(4) { padding-left: 0; }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      .desktop-nav { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 28px 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 20px;
+        gap: 0;
+      }
+      .stat-item {
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 18px 16px;
+      }
+      .stat-item:nth-child(even) { border-right: none; }
+      .stat-item:nth-child(n+4) { border-bottom: none; }
+      .stat-item:not(:first-child) { padding-left: 16px; }
+
+      .hero-img { height: 260px; }
+
+      .products-section { padding: 0 20px 40px; }
+
+      .products-menu {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .filters { gap: 6px; }
+      .filters select { font-size: 12px; padding: 7px 26px 7px 10px; }
+
+      .product-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .about-section { padding: 48px 20px; }
+      .about-cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+      .shop-the-look { margin: 0 20px 40px; }
+
+      footer { padding: 40px 20px 0; }
+      .footer-top { flex-direction: column; }
+      .footer-right { text-align: left; max-width: 100%; }
+      .footer-social { justify-content: flex-start; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .about-cards { grid-template-columns: 1fr; }
+      .product-list { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Eclectic</div>
+    <nav class="desktop-nav">
+      <ul>
+        <li><a href="#">Latest Products</a></li>
+        <li><a href="#">Our Collection</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Customer Service</a></li>
+        <li><a href="#">Trending</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="icon-btn" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+      <button class="icon-btn" aria-label="Account"><i class="fa-regular fa-circle-user"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <ul>
+      <li><a href="#">Latest Products</a></li>
+      <li><a href="#">Our Collection</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Customer Service</a></li>
+      <li><a href="#">Trending</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section>
+      <div class="hero-intro">
+        <h1>Stylish<br>And Durable Furniture<br>Collection</h1>
+        <p>Discover our Stylish and Durable Furniture Collection, designed to elevate your space with elegance and lasting quality. Perfect for any room, these pieces blend modern design with exceptional functionality and comfort.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">25+ <small>Items</small></span>
+          <span class="stat-label">Living Room</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">10+ <small>Items</small></span>
+          <span class="stat-label">Outdoor Furniture</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15+ <small>Items</small></span>
+          <span class="stat-label">Dining Room</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">18+ <small>Items</small></span>
+          <span class="stat-label">Bedroom Furniture</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12+ <small>Items</small></span>
+          <span class="stat-label">Office Furniture</span>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <img
+          src="https://assets.sohohome.com/cdn-cgi/image/fit=crop,format=auto,quality=75,width=1100,height=1222,trim=885;0;4;0/images/original/128703-ss24-lisson-stacking-chair-olive-024-hero-f1-v2-3x4jpg.jpg"
+          alt="Lisson Stacking Chair — hero">
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products-section">
+
+      <div class="search-input">
+        <input type="text" id="searchInput" placeholder="Search Product" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div class="products-menu">
+        <div class="filters">
+          <div class="filter-select-wrap">
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="">Category</option>
+              <option value="bedroom">Bedroom</option>
+              <option value="dining-room">Dining Room</option>
+              <option value="living-room">Living Room</option>
+              <option value="outdoor">Outdoor</option>
+              <option value="office">Office</option>
+            </select>
+          </div>
+          <div class="filter-select-wrap">
+            <select id="filterColor" aria-label="Filter by colour">
+              <option value="">Colour</option>
+              <option value="olive">Olive</option>
+              <option value="brown">Brown</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+          </div>
+          <div class="filter-select-wrap">
+            <select id="filterPrice" aria-label="Filter by price">
+              <option value="">Price</option>
+              <option value="0-500">Less than €500</option>
+              <option value="500-1000">€500 – €1,000</option>
+              <option value="1000-2000">€1,000 – €2,000</option>
+              <option value="2000-5000">€2,000 – €5,000</option>
+              <option value="5000+">€5,000 and Higher</option>
+            </select>
+          </div>
+        </div>
+        <div class="sort">
+          <span id="item-count">0 Items</span>
+          <span>Sort By:</span>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="default">Best Sellers</option>
+            <option value="featured">Featured</option>
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price Low to High</option>
+            <option value="price-desc">Price High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-list" id="productList"></div>
+
+      <nav aria-label="Page navigation">
+        <div class="pagination" id="pagination"></div>
+      </nav>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <div class="about-info">
+        <h2>A Little About Us</h2>
+        <p>Taking cues from mid-century designs at Soho House 40 Greek Street, bringing old designs to life.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <i class="fa-solid fa-couch"></i>
+          <h3>Thoughtful Design</h3>
+          <p>Clever, comfy furniture that you're proud to show off but not precious about using every day.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-tag"></i>
+          <h3>Everyday Value</h3>
+          <p>Our direct-to-consumer model cuts out the middlemen, hidden costs and showroom expenses that charge you extra.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-truck-fast"></i>
+          <h3>Effortless Experiences</h3>
+          <p>Fast and flexible delivery, tool-free assembly, and a 120-night risk-free trial on every order.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h3>Designed With The World In Mind</h3>
+          <p>Ethically made and designed to last. Every purchase helps protect endangered species and natural habitats.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP THE LOOK -->
+    <section class="shop-the-look">
+      <div class="shop-bg"></div>
+      <div class="shop-overlay"></div>
+      <div class="shop-content">
+        <h2>Shop The Look</h2>
+        <p>Shop the look with the Theodore Armchair, where timeless comfort meets modern elegance, creating a stylish centrepiece for your living space.</p>
+        <a href="#" class="btn-explore">Explore</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-links">
+        <a href="#">Latest Products</a>
+        <a href="#">Chairs</a>
+        <a href="#">Tables</a>
+        <a href="#">Accessories</a>
+        <a href="#">Collection</a>
+        <a href="#">Gifting</a>
+        <a href="#">Service</a>
+      </div>
+      <div class="footer-right">
+        <p class="footer-tagline">
+          Eclectic Offers <strong>Premium Furniture, Blending Timeless Design, Exceptional Quality, And Unmatched</strong> Comfort For Every Space.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-brand">
+      <div class="footer-brand-name">Eclectic</div>
+    </div>
+    <div class="footer-bottom">
+      <span>©Eclectic. All Rights Reserved.</span>
+      <div>
+        <a href="#">Terms &amp; Conditions</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── PRODUCT DATA ───────────────────────────────── */
+    const allProducts = [
+      {
+        name: "Alvis Desk",
+        price: 4795, memberPrice: 4076,
+        category: "office", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=389%3b0%3b389%3b0/images/original/274761-78143222-hoverjpg.jpg"
+      },
+      {
+        name: "Odell Outdoor Sofa",
+        price: 8995, memberPrice: 7646,
+        category: "outdoor", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/283278-72748820-hoverjpg.jpg"
+      },
+      {
+        name: "Ardingly Outdoor Sunlounger",
+        price: 4795, memberPrice: 4076,
+        category: "outdoor", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=389%3b0%3b389%3b0/images/original/286467-72746680-listingjpg.jpg"
+      },
+      {
+        name: "Belmont Three Seater Sofa",
+        price: 9595, memberPrice: 8156,
+        category: "living-room", color: "white",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=389%3b0%3b389%3b0/images/original/286129-78192886-listingjpg.jpg"
+      },
+      {
+        name: "Eddie Armchair",
+        price: 1195, memberPrice: 1016,
+        category: "living-room", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/244406-72763977-listingjpg.jpg"
+      },
+      {
+        name: "Sydney Armchair",
+        price: 2365, memberPrice: 2010,
+        category: "living-room", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=900%2cheight=1000%2ctrim=388%3b0%3b389%3b0/images/original/207900-72760952-listingjpg.jpg"
+      },
+      {
+        name: "Theodore Armchair",
+        price: 1195, memberPrice: 1016,
+        category: "living-room", color: "olive",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/279896-78106920-detail5jpg.jpg"
+      },
+      {
+        name: "Elliot Dining Table",
+        price: 4795, memberPrice: 4076,
+        category: "dining-room", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/176425-74565729-hoverjpg.jpg"
+      },
+      {
+        name: "Kaplan Bed",
+        price: 10195, memberPrice: 9016,
+        category: "bedroom", color: "white",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/67488-79934456-listingjpg.jpg"
+      },
+      {
+        name: "Barrel Coffee Table",
+        price: 3250, memberPrice: 2763,
+        category: "living-room", color: "brown",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=389%3b0%3b389%3b0/images/original/283032-78129929-hoverjpg.jpg"
+      },
+      {
+        name: "Murcell Oval Dining Table",
+        price: 7195, memberPrice: 6116,
+        category: "dining-room", color: "white",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=75%2cwidth=1400%2cheight=1556%2ctrim=388%3b0%3b389%3b0/images/original/176570-79905593-detail1jpg.jpg"
+      },
+      {
+        name: "Lisson Stacking Chair",
+        price: 595, memberPrice: 506,
+        category: "outdoor", color: "olive",
+        img: "https://assets.sohohome.com/cdn-cgi/image/fit=crop,format=auto,quality=75,width=1100,height=1222,trim=885;0;4;0/images/original/128703-ss24-lisson-stacking-chair-olive-024-hero-f1-v2-3x4jpg.jpg"
+      }
+    ];
+
+    /* ── STATE ─────────────────────────────────────── */
+    let filtered    = [...allProducts];
+    let currentPage = 1;
+    const PER_PAGE  = 8;
+
+    /* ── HELPERS ───────────────────────────────────── */
+    const fmt = n => '€' + n.toLocaleString('en-IE');
+
+    /* ── RENDER PRODUCTS ───────────────────────────── */
+    function renderProducts() {
+      const list  = document.getElementById('productList');
+      const start = (currentPage - 1) * PER_PAGE;
+      const page  = filtered.slice(start, start + PER_PAGE);
+
+      document.getElementById('item-count').textContent = filtered.length + ' Items';
+
+      if (page.length === 0) {
+        list.innerHTML = '<div class="no-results">No products match your selection.</div>';
+        renderPagination();
+        return;
+      }
+
+      list.innerHTML = page.map(p => `
+        <div class="product-card">
+          <div class="product-card-img">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+          </div>
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">${fmt(p.price)} Regular &nbsp;|&nbsp; <span class="member">${fmt(p.memberPrice)} Member</span></p>
+        </div>
+      `).join('');
+
+      renderPagination();
+    }
+
+    /* ── RENDER PAGINATION ─────────────────────────── */
+    function renderPagination() {
+      const total = Math.ceil(filtered.length / PER_PAGE);
+      const pg    = document.getElementById('pagination');
+
+      if (total <= 1) { pg.innerHTML = ''; return; }
+
+      let html = `<a href="#" class="arrow${currentPage === 1 ? ' disabled' : ''}" data-page="${currentPage - 1}">&#8249;</a>`;
+      for (let i = 1; i <= total; i++) {
+        html += `<a href="#" class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</a>`;
+      }
+      html += `<a href="#" class="arrow${currentPage === total ? ' disabled' : ''}" data-page="${currentPage + 1}">&#8250;</a>`;
+      pg.innerHTML = html;
+
+      pg.querySelectorAll('a[data-page]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          const p = parseInt(a.dataset.page);
+          if (!isNaN(p) && p >= 1 && p <= total && p !== currentPage) {
+            currentPage = p;
+            renderProducts();
+            document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    /* ── APPLY FILTERS + SORT ──────────────────────── */
+    function applyFilters() {
+      const q     = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat   = document.getElementById('filterCategory').value;
+      const color = document.getElementById('filterColor').value;
+      const price = document.getElementById('filterPrice').value;
+      const sort  = document.getElementById('sortSelect').value;
+
+      filtered = allProducts.filter(p => {
+        if (q     && !p.name.toLowerCase().includes(q)) return false;
+        if (cat   && p.category !== cat)                return false;
+        if (color && p.color !== color)                 return false;
+        if (price) {
+          const [lo, hi] = price === '5000+' ? [5000, Infinity] : price.split('-').map(Number);
+          if (p.price < lo || p.price >= (hi || Infinity)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc')  filtered.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      currentPage = 1;
+      renderProducts();
+    }
+
+    ['searchInput','filterCategory','filterColor','filterPrice','sortSelect'].forEach(id => {
+      document.getElementById(id).addEventListener(id === 'searchInput' ? 'input' : 'change', applyFilters);
+    });
+
+    /* ── HAMBURGER ─────────────────────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      mobileNav.classList.toggle('open', isOpen);
+      mobileNav.setAttribute('aria-hidden', !isOpen);
+    });
+
+    // Close mobile nav when a link is tapped
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileNav.classList.remove('open');
+        mobileNav.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    /* ── INIT ──────────────────────────────────────── */
+    renderProducts();
+  </script>
+</body>
+</html>
